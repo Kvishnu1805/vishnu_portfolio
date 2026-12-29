@@ -38,7 +38,7 @@ const Skills = () => {
           <SectionHeading
             eyebrow="Expertise"
             title="Technology expertise across the modern software lifecycle."
-            description="A comprehensive technical skill set spanning Python backend, modern React frontend, relational databases, and industry developer tools."
+            description="A comprehensive technical skill set spanning Python backend, modern React frontend, MySQL databases, Agentic AI frameworks, and developer tools."
           />
 
           {/* Skills Grid */}

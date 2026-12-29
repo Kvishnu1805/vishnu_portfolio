@@ -1,9 +1,9 @@
 const profile = {
   name: "Vishnu K",
-  role: "Full-Stack Developer",
-  experience: "Python • FastAPI • React • REST APIs • MySQL",
+  role: "Python Full-Stack Developer | Aspiring Agentic AI Developer",
+  experience: "Python • FastAPI • React.js • MySQL • LangChain • RAG",
   summary:
-    "Full-Stack Developer with knowledge of Python, FastAPI, React, JavaScript, HTML, CSS, MySQL, REST APIs, and responsive UI development. Skilled in building web applications, developing APIs, connecting databases, and creating responsive interfaces. Currently exploring Generative AI and Agentic AI tools to improve development and build smarter solutions. Interested in learning new technologies and solving real-world problems.",
+    "Python Full-Stack Developer and aspiring Agentic AI Developer with a B.E. in Computer Science and Engineering (2026). Skilled in FastAPI, React.js and MySQL, with two full-stack projects, including CareerAI, built using Gemini and OpenAI APIs, LangChain and RAG. Experienced in REST API design, JWT authentication and role-based access control. Currently deepening agentic AI skills. Seeking an entry-level developer role to build practical, real-world products.",
 };
 
 export default profile;

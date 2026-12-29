@@ -2,7 +2,8 @@ const contactInfo = {
   name: "Vishnu K",
   email: "kvishnu1805@gmail.com",
   phone: "+91 8838890958",
-  location: "Coimbatore, Tamil Nadu, India",
+  location: "Thanjavur, Tamil Nadu, India",
+  portfolioUrl: "https://vishnu-portfolio-one-pi.vercel.app",
 
   socialLinks: [
     {

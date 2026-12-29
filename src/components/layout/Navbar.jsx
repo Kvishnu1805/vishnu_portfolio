@@ -43,34 +43,65 @@ const Navbar = () => {
 };
 
 useEffect(() => {
+  let sectionOffsets = [];
+  let ticking = false;
+
+  const measureSections = () => {
+    const scrollPosition = window.scrollY;
+    sectionOffsets = navLinks
+      .map((link) => {
+        const section = document.querySelector(link.href);
+        if (!section) return null;
+        return {
+          id: section.id,
+          top: section.getBoundingClientRect().top + scrollPosition,
+        };
+      })
+      .filter(Boolean);
+  };
+
+  const updateActiveState = () => {
+    ticking = false;
+    const scrollPosition = window.scrollY;
+
+    setIsScrolled((prev) => {
+      const next = scrollPosition > 20;
+      return prev === next ? prev : next;
+    });
+
+    if (sectionOffsets.length === 0) {
+      measureSections();
+    }
+
+    const activationPoint = scrollPosition + 100;
+    const isAtBottom =
+      window.innerHeight + scrollPosition >=
+      document.documentElement.scrollHeight - 20;
+
+    let currentSection = "home";
+
+    if (isAtBottom && sectionOffsets.length > 0) {
+      currentSection = sectionOffsets[sectionOffsets.length - 1].id;
+    } else {
+      for (const section of sectionOffsets) {
+        if (activationPoint >= section.top) {
+          currentSection = section.id;
+        }
+      }
+    }
+
+    setActiveSection((prev) => (prev === currentSection ? prev : currentSection));
+  };
+
   const handleScroll = () => {
-  const scrollPosition = window.scrollY;
-
-  setIsScrolled(scrollPosition > 20);
-
-  const activationPoint = scrollPosition + 100;
-  let currentSection = "home";
-
-  navLinks.forEach((link) => {
-    const section = document.querySelector(link.href);
-
-    if (!section) {
-      return;
+    if (!ticking) {
+      ticking = true;
+      window.requestAnimationFrame(updateActiveState);
     }
-
-    const sectionTop = section.getBoundingClientRect().top + scrollPosition;
-
-    if (activationPoint >= sectionTop) {
-      currentSection = section.id;
-    }
-  });
-
-  setActiveSection(currentSection);
-};
-
-  handleScroll();
+  };
 
   const handleResize = () => {
+    measureSections();
     handleScroll();
     if (window.innerWidth >= 1024) {
       setIsMenuOpen(false);
@@ -83,6 +114,21 @@ useEffect(() => {
     }
   };
 
+  measureSections();
+  updateActiveState();
+
+  const resizeObserver =
+    typeof ResizeObserver !== "undefined"
+      ? new ResizeObserver(() => {
+          measureSections();
+          handleScroll();
+        })
+      : null;
+
+  if (resizeObserver) {
+    resizeObserver.observe(document.body);
+  }
+
   window.addEventListener("scroll", handleScroll, {
     passive: true,
   });
@@ -91,6 +137,9 @@ useEffect(() => {
   window.addEventListener("keydown", handleKeyDown);
 
   return () => {
+    if (resizeObserver) {
+      resizeObserver.disconnect();
+    }
     window.removeEventListener("scroll", handleScroll);
     window.removeEventListener("resize", handleResize);
     window.removeEventListener("keydown", handleKeyDown);

@@ -71,6 +71,10 @@ const Hero = () => {
               <img
                 src={profileImage1}
                 alt={`${profile.name} profile`}
+                width="256"
+                height="256"
+                fetchPriority="high"
+                decoding="async"
                 className="relative h-56 w-56 rounded-full border-4 border-slate-50 object-cover shadow-2xl shadow-blue-900/10 dark:border-[#080d1c] dark:shadow-blue-950/50 sm:h-64 sm:w-64"
               />
             </div>

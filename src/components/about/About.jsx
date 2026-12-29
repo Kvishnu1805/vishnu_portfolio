@@ -47,10 +47,10 @@ const About = () => {
                 <span className="absolute left-0 top-2 h-[calc(100%-8px)] w-[2px] rounded-full bg-gradient-to-b from-blue-500 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
 
                 <p className="text-base leading-8 text-slate-600 dark:text-slate-400 sm:text-lg">
-                  I am a Full-Stack Developer with comprehensive knowledge of
-                  Python, FastAPI, React.js, JavaScript, HTML, CSS, MySQL, and REST
-                  APIs. I specialize in building responsive web applications, developing robust
-                  APIs, and creating interactive user interfaces.
+                  I am a Python Full-Stack Developer and aspiring Agentic AI Developer
+                  with strong skills in FastAPI, React.js, JavaScript (ES6+), SQL, MySQL,
+                  and Tailwind CSS. I build responsive web applications, RESTful APIs,
+                  JWT authentication, and role-based access control.
                 </p>
               </div>
 
@@ -59,9 +59,10 @@ const About = () => {
                 <span className="absolute left-0 top-2 h-[calc(100%-8px)] w-[2px] rounded-full bg-gradient-to-b from-purple-500 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
 
                 <p className="text-base leading-8 text-slate-600 dark:text-slate-400 sm:text-lg">
-                  Completed a Bachelor of Engineering in Computer Science and Engineering
-(2022–2026) from Tamilnadu College of Engineering, Coimbatore, with a
-CGPA of 7.87. Also completed Python Full Stack Development training at QSpiders.
+                  Completed a Bachelor of Engineering (B.E.) in Computer Science and Engineering
+                  (2022–2026) from Tamilnadu College of Engineering, Coimbatore, with a
+                  CGPA of 7.87. Certified in Python Full Stack Development (QSpiders) and
+                  React.js (Infosys Springboard).
                 </p>
               </div>
 
@@ -70,9 +71,10 @@ CGPA of 7.87. Also completed Python Full Stack Development training at QSpiders.
                 <span className="absolute left-0 top-2 h-[calc(100%-8px)] w-[2px] rounded-full bg-gradient-to-b from-cyan-500 to-transparent opacity-60 transition-opacity duration-300 group-hover:opacity-100" />
 
                 <p className="text-base leading-8 text-slate-600 dark:text-slate-400 sm:text-lg">
-                  Passionate about emerging technologies, I actively explore Generative AI
-                  and Agentic AI tools to optimize coding efficiency, automate complex
-                  workflows, and build smarter software solutions for practical challenges.
+                  Currently deepening my agentic AI skills with LangChain, LangGraph,
+                  RAG, and Gemini/OpenAI APIs. With two full-stack projects including
+                  CareerAI, I am seeking an entry-level developer role to build practical,
+                  real-world products.
                 </p>
               </div>
             </div>
@@ -141,7 +143,7 @@ CGPA of 7.87. Also completed Python Full Stack Development training at QSpiders.
                   </p>
 
                   <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    Proficient with React, FastAPI, Python, REST APIs, and database connectivity.
+                    FastAPI, React.js, REST APIs, JWT auth, and role-based access control.
                   </p>
                 </div>
               </div>
@@ -173,7 +175,7 @@ CGPA of 7.87. Also completed Python Full Stack Development training at QSpiders.
                   </p>
 
                   <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    Skilled in MySQL, CRUD queries, joins, and stored procedures.
+                    MySQL, CRUD operations, and reliable backend database connectivity.
                   </p>
                 </div>
               </div>
@@ -201,11 +203,11 @@ CGPA of 7.87. Also completed Python Full Stack Development training at QSpiders.
                   </div>
 
                   <p className="text-xl font-bold text-slate-900 dark:text-white">
-                    Certified by QSpiders
+                    Certified & AI-Ready
                   </p>
 
                   <p className="mt-2 text-sm leading-6 text-slate-500 dark:text-slate-400">
-                    Python Full Stack Development certified with active exploration of Generative AI.
+                    QSpiders & Infosys Springboard certified; building with LangChain, RAG & LLMs.
                   </p>
                 </div>
               </div>

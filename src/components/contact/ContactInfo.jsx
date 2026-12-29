@@ -1,9 +1,18 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import contactInfo from "../../data/contact";
 
 const ContactInfo = () => {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedPhone, setCopiedPhone] = useState(false);
+  const emailTimerRef = useRef(null);
+  const phoneTimerRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (emailTimerRef.current) clearTimeout(emailTimerRef.current);
+      if (phoneTimerRef.current) clearTimeout(phoneTimerRef.current);
+    };
+  }, []);
 
   const subject = encodeURIComponent("Software Development & Career Inquiry — Vishnu K");
   const body = encodeURIComponent(
@@ -18,9 +27,14 @@ const ContactInfo = () => {
     e.preventDefault();
     e.stopPropagation();
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(contactInfo.email);
-      setCopiedEmail(true);
-      setTimeout(() => setCopiedEmail(false), 2500);
+      navigator.clipboard
+        .writeText(contactInfo.email)
+        .then(() => {
+          setCopiedEmail(true);
+          if (emailTimerRef.current) clearTimeout(emailTimerRef.current);
+          emailTimerRef.current = setTimeout(() => setCopiedEmail(false), 2500);
+        })
+        .catch(() => {});
     }
   };
 
@@ -28,9 +42,14 @@ const ContactInfo = () => {
     e.preventDefault();
     e.stopPropagation();
     if (navigator.clipboard) {
-      navigator.clipboard.writeText(contactInfo.phone);
-      setCopiedPhone(true);
-      setTimeout(() => setCopiedPhone(false), 2500);
+      navigator.clipboard
+        .writeText(contactInfo.phone)
+        .then(() => {
+          setCopiedPhone(true);
+          if (phoneTimerRef.current) clearTimeout(phoneTimerRef.current);
+          phoneTimerRef.current = setTimeout(() => setCopiedPhone(false), 2500);
+        })
+        .catch(() => {});
     }
   };
 
@@ -175,7 +194,7 @@ const ContactInfo = () => {
           {/* Quick Action Buttons */}
           <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-slate-100 pt-3 dark:border-slate-800/80 w-full">
             <a
-              href={`tel:${contactInfo.phone}`}
+              href={`tel:${contactInfo.phone.replace(/\s+/g, "")}`}
               className="inline-flex items-center gap-1 rounded-md bg-purple-50 px-2.5 py-1 text-[11px] font-semibold text-purple-600 transition-colors hover:bg-purple-100 dark:bg-purple-950/40 dark:text-purple-300 dark:hover:bg-purple-900/60"
             >
               <span>Call</span>
@@ -225,7 +244,7 @@ const ContactInfo = () => {
           </div>
 
           <div className="mt-4 flex items-center border-t border-slate-100 pt-3 dark:border-slate-800/80 w-full text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-            <span>Coimbatore, Tamil Nadu, India</span>
+            <span>{contactInfo.location}</span>
           </div>
         </div>
       </div>

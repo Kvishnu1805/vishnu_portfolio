@@ -1,4 +1,5 @@
 import contactInfo from "../../data/contact";
+import profile from "../../data/profile";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -19,7 +20,7 @@ const Footer = () => {
             </a>
 
             <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
-              Full-Stack Developer
+              {profile.role}
             </p>
           </div>
 

@@ -1,11 +1,11 @@
 import placementImg from "../../assets/images/projects/placement.png";
-import weatherImg from "../../assets/images/projects/weather.png";
 import portfolioImg from "../../assets/images/projects/portfolio.png";
+import careeraiImg from "../../assets/images/projects/careerai.png";
 
 const projectImages = {
   "smart-placement-cell": placementImg,
   "portfolio-website": portfolioImg,
-  "weather-webapp": weatherImg,
+  "career-ai": careeraiImg,
 };
 
 const ProjectModal = ({ project, onClose }) => {
@@ -82,6 +82,7 @@ const ProjectModal = ({ project, onClose }) => {
               <img
                 src={displayImage}
                 alt={`${project.name} preview`}
+                decoding="async"
                 className="w-full max-h-72 object-cover"
               />
             </div>
@@ -138,32 +139,64 @@ const ProjectModal = ({ project, onClose }) => {
             </div>
           </div>
 
-          {/* External Link */}
-          {project.link && (
-            <div className="border-t border-slate-200 pt-6 dark:border-slate-800">
-              <a
-                href={project.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-900/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/20"
-              >
-                <span>View on GitHub</span>
-
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  strokeWidth="1.8"
-                  stroke="currentColor"
-                  className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+          {/* External Links */}
+          {(project.link || project.livelink) && (
+            <div className="flex flex-wrap gap-3 border-t border-slate-200 pt-6 dark:border-slate-800">
+              {project.livelink && (
+                <a
+                  href={project.livelink}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-900/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-500/20"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
-                  />
-                </svg>
-              </a>
+                  <span>Live Demo</span>
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth="1.8"
+                    stroke="currentColor"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                    />
+                  </svg>
+                </a>
+              )}
+
+              {project.link && (
+                <a
+                  href={project.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`group inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-300 hover:-translate-y-1 ${
+                    project.livelink
+                      ? "border border-slate-300 bg-white/70 text-slate-900 hover:border-blue-400 hover:bg-blue-50 dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:hover:border-blue-500/50 dark:hover:bg-blue-500/10"
+                      : "bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white shadow-lg shadow-blue-900/20 hover:shadow-xl hover:shadow-blue-500/20"
+                  }`}
+                >
+                  <span>View on GitHub</span>
+
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    strokeWidth="1.8"
+                    stroke="currentColor"
+                    className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"
+                    />
+                  </svg>
+                </a>
+              )}
             </div>
           )}
         </div>
