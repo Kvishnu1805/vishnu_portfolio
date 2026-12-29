@@ -7,32 +7,27 @@ const Contact = () => {
   return (
     <section
       id="contact"
-      className="contact-section relative isolate overflow-hidden border-t border-slate-200 bg-slate-50 py-20 dark:border-slate-800 dark:bg-[#080d1c] sm:py-24"
+      className="relative isolate overflow-hidden border-t border-slate-200/80 bg-white py-20 dark:border-white/[0.06] dark:bg-[#050816] sm:py-24"
     >
-      {/* Background glow */}
-      <div className="contact-glow-1 pointer-events-none absolute -left-40 top-10 -z-10 h-96 w-96 rounded-full bg-blue-400/10 blur-[140px] dark:bg-blue-600/10" />
-
-      <div className="contact-glow-2 pointer-events-none absolute -right-40 bottom-0 -z-10 h-96 w-96 rounded-full bg-purple-400/10 blur-[140px] dark:bg-purple-600/10" />
-
-      {/* Subtle grid */}
+      <div className="obsidian-grid pointer-events-none absolute inset-0 -z-20 opacity-50 dark:opacity-70" />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.02] dark:opacity-[0.035]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(59,130,246,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.8) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
+        aria-hidden="true"
+        className="hero-light-cyan pointer-events-none absolute -left-36 top-16 -z-10 h-96 w-96 rounded-full bg-cyan-400/10 blur-[140px] dark:bg-cyan-500/12"
+      />
+      <div
+        aria-hidden="true"
+        className="hero-light-purple pointer-events-none absolute -right-36 bottom-0 -z-10 h-96 w-96 rounded-full bg-violet-400/10 blur-[140px] dark:bg-violet-600/12"
       />
 
-      <ScrollReveal direction="up" duration={700} delay={50}>
+      <ScrollReveal direction="up" duration={650} delay={40}>
         <Container>
           <SectionHeading
             eyebrow="Contact"
             title="Let's build something meaningful."
-            description="Interested in discussing software engineering, development opportunities, or a technology initiative? Get in touch."
+            description="Interested in discussing Python full-stack roles, Agentic AI projects, or engineering opportunities? Get in touch."
           />
 
-          <div className="mt-12">
+          <div className="mt-10 sm:mt-12">
             <ContactInfo />
           </div>
         </Container>

@@ -5,8 +5,8 @@ const ScrollReveal = ({
   className = "",
   direction = "up",
   delay = 0,
-  duration = 700,
-  once = false,
+  duration = 620,
+  once = true,
 }) => {
   const elementRef = useRef(null);
   const [isVisible, setIsVisible] = useState(() => {

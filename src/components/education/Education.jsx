@@ -8,21 +8,16 @@ const Education = () => {
   return (
     <section
       id="education"
-      className="relative isolate overflow-hidden border-t border-slate-200 bg-white py-16 sm:py-20 lg:py-24 dark:border-slate-800 dark:bg-[#050816]"
+      className="relative isolate overflow-hidden border-t border-slate-200/80 bg-slate-100/70 py-20 dark:border-white/[0.06] dark:bg-[#070b18] sm:py-24"
     >
-      {/* Background Ambient Glows */}
-      <div className="pointer-events-none absolute -left-40 top-1/4 -z-10 h-80 w-80 rounded-full bg-blue-400/10 blur-[130px] dark:bg-blue-600/10" />
-
-      <div className="pointer-events-none absolute -right-40 bottom-10 -z-10 h-96 w-96 rounded-full bg-purple-400/10 blur-[140px] dark:bg-purple-600/10" />
-
-      {/* Subtle Grid Pattern for Visual Continuity */}
+      <div className="obsidian-grid pointer-events-none absolute inset-0 -z-20 opacity-45 dark:opacity-60" />
       <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.02] dark:opacity-[0.035]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgba(59,130,246,0.8) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.8) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-36 top-1/4 -z-10 h-80 w-80 rounded-full bg-cyan-400/10 blur-[130px] dark:bg-cyan-500/10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-36 bottom-10 -z-10 h-96 w-96 rounded-full bg-violet-400/10 blur-[140px] dark:bg-violet-600/10"
       />
 
       <Container>

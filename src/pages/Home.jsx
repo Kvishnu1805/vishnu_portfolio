@@ -13,8 +13,7 @@ const Home = () => {
     <>
       <Navbar />
 
-      <main className="pt-[72px]">
-        {/* Hero keeps its existing page-load animation */}
+      <main>
         <Hero />
         <About />
         <Skills />

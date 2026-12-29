@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
 
@@ -20,7 +20,7 @@
 
     <link rel="canonical" href="https://vishnu-portfolio-one-pi.vercel.app" />
 
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#050816" />
     <meta
       property="og:title"
       content="Vishnu K | Python Full-Stack & Agentic AI Developer"
@@ -32,12 +32,24 @@
     />
 
     <meta property="og:type" content="website" />
-
     <meta property="og:url" content="https://vishnu-portfolio-one-pi.vercel.app" />
-
-    <meta property="og:image" content="/og-image.png" />
+    <meta property="og:image" content="/og-image.jpg" />
 
     <title>Vishnu K | Python Full-Stack &amp; Agentic AI Developer</title>
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var isDark = saved ? saved === "dark" : true;
+          document.documentElement.classList.toggle("dark", isDark);
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", isDark ? "#050816" : "#f8fafc");
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

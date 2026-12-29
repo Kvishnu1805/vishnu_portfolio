@@ -1,5 +1,4 @@
-import { useState, useEffect } from "react";
-import Container from "../common/Container";
+import { useEffect, useState } from "react";
 import ThemeToggle from "../common/ThemeToggle";
 
 const navLinks = [
@@ -12,235 +11,213 @@ const navLinks = [
   { name: "Contact", href: "#contact" },
 ];
 
-
 const Navbar = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   const handleNavClick = (event, href) => {
-  event.preventDefault();
+    event.preventDefault();
+    setIsMenuOpen(false);
 
-  setIsMenuOpen(false);
+    const target = document.querySelector(href);
+    if (!target) return;
 
-  const target = document.querySelector(href);
+    const targetPosition =
+      href === "#home"
+        ? 0
+        : target.getBoundingClientRect().top + window.scrollY - 88;
 
-  if (!target) return;
-
-  const navbarHeight = 72;
-  const extraSpacing = 18;
-
-  const targetPosition =
-    target.getBoundingClientRect().top +
-    window.scrollY -
-    navbarHeight -
-    extraSpacing;
-
-  window.scrollTo({
-    top: targetPosition,
-    behavior: "smooth",
-  });
-};
-
-useEffect(() => {
-  let sectionOffsets = [];
-  let ticking = false;
-
-  const measureSections = () => {
-    const scrollPosition = window.scrollY;
-    sectionOffsets = navLinks
-      .map((link) => {
-        const section = document.querySelector(link.href);
-        if (!section) return null;
-        return {
-          id: section.id,
-          top: section.getBoundingClientRect().top + scrollPosition,
-        };
-      })
-      .filter(Boolean);
+    window.scrollTo({
+      top: Math.max(0, targetPosition),
+      behavior: "smooth",
+    });
   };
 
-  const updateActiveState = () => {
-    ticking = false;
-    const scrollPosition = window.scrollY;
+  useEffect(() => {
+    let sectionOffsets = [];
+    let ticking = false;
 
-    setIsScrolled((prev) => {
-      const next = scrollPosition > 20;
-      return prev === next ? prev : next;
-    });
+    const measureSections = () => {
+      const scrollY = window.scrollY;
+      sectionOffsets = navLinks
+        .map((link) => {
+          const section = document.querySelector(link.href);
+          if (!section) return null;
+          return {
+            id: section.id,
+            top: section.getBoundingClientRect().top + scrollY,
+          };
+        })
+        .filter(Boolean);
+    };
 
-    if (sectionOffsets.length === 0) {
-      measureSections();
-    }
+    const updateState = () => {
+      ticking = false;
+      const scrollY = window.scrollY;
 
-    const activationPoint = scrollPosition + 100;
-    const isAtBottom =
-      window.innerHeight + scrollPosition >=
-      document.documentElement.scrollHeight - 20;
+      const docHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
+      setScrollProgress(progress);
 
-    let currentSection = "home";
+      setIsScrolled((prev) => {
+        const next = scrollY > 24;
+        return prev === next ? prev : next;
+      });
 
-    if (isAtBottom && sectionOffsets.length > 0) {
-      currentSection = sectionOffsets[sectionOffsets.length - 1].id;
-    } else {
-      for (const section of sectionOffsets) {
-        if (activationPoint >= section.top) {
-          currentSection = section.id;
+      if (sectionOffsets.length === 0) {
+        measureSections();
+      }
+
+      const activationPoint = scrollY + 130;
+      const isAtBottom =
+        window.innerHeight + scrollY >=
+        document.documentElement.scrollHeight - 24;
+
+      let current = "home";
+      if (isAtBottom && sectionOffsets.length > 0) {
+        current = sectionOffsets[sectionOffsets.length - 1].id;
+      } else {
+        for (const section of sectionOffsets) {
+          if (activationPoint >= section.top) {
+            current = section.id;
+          }
         }
       }
-    }
 
-    setActiveSection((prev) => (prev === currentSection ? prev : currentSection));
-  };
+      setActiveSection((prev) => (prev === current ? prev : current));
+    };
 
-  const handleScroll = () => {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(updateActiveState);
-    }
-  };
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateState);
+      }
+    };
 
-  const handleResize = () => {
+    const handleResize = () => {
+      measureSections();
+      handleScroll();
+      if (window.innerWidth >= 1024) {
+        setIsMenuOpen(false);
+      }
+    };
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+      }
+    };
+
     measureSections();
-    handleScroll();
-    if (window.innerWidth >= 1024) {
-      setIsMenuOpen(false);
-    }
-  };
+    updateState();
 
-  const handleKeyDown = (event) => {
-    if (event.key === "Escape") {
-      setIsMenuOpen(false);
-    }
-  };
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(() => {
+            measureSections();
+            handleScroll();
+          })
+        : null;
 
-  measureSections();
-  updateActiveState();
-
-  const resizeObserver =
-    typeof ResizeObserver !== "undefined"
-      ? new ResizeObserver(() => {
-          measureSections();
-          handleScroll();
-        })
-      : null;
-
-  if (resizeObserver) {
-    resizeObserver.observe(document.body);
-  }
-
-  window.addEventListener("scroll", handleScroll, {
-    passive: true,
-  });
-
-  window.addEventListener("resize", handleResize);
-  window.addEventListener("keydown", handleKeyDown);
-
-  return () => {
     if (resizeObserver) {
-      resizeObserver.disconnect();
+      resizeObserver.observe(document.body);
     }
-    window.removeEventListener("scroll", handleScroll);
-    window.removeEventListener("resize", handleResize);
-    window.removeEventListener("keydown", handleKeyDown);
-  };
-}, []);
+
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleResize);
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      if (resizeObserver) resizeObserver.disconnect();
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   return (
-    <header
-  className={`fixed left-0 right-0 top-0 z-50 w-full transition-all duration-300 ${
-    isScrolled
-      ? "border-b border-slate-200/70 bg-white/80 shadow-sm backdrop-blur-xl dark:border-slate-800/70 dark:bg-[#050816]/80"
-      : "border-b border-transparent bg-white/70 backdrop-blur-md dark:bg-[#050816]/70"
-  }`}
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <div className="mx-auto w-full max-w-5xl">
+        <nav
+          aria-label="Primary navigation"
+          className={`nav-pill relative flex h-[58px] items-center justify-between overflow-hidden rounded-2xl px-3.5 transition-all duration-300 sm:px-5 ${
+            isScrolled ? "nav-pill-scrolled" : ""
+          }`}
+        >
+          {/* Subtle top scroll progress bar */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 top-0 h-[2px] origin-left bg-gradient-to-r from-cyan-400 via-blue-500 to-violet-500"
+            style={{ transform: `scaleX(${scrollProgress})` }}
+          />
 
-    >
-      <Container>
-        <nav className="flex h-[72px] items-center justify-between">
-
-          {/* ========================================
-              LOGO
-          ======================================== */}
+          {/* Logo */}
           <a
             href="#home"
             onClick={(event) => handleNavClick(event, "#home")}
-            className="group flex items-center gap-2"
+            className="group flex shrink-0 items-center gap-2.5 rounded-lg focus-visible:outline-offset-4"
+            aria-label="Vishnu K home"
           >
-            {/* Logo Mark */}
-            <div className="relative flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-blue-500 via-indigo-500 to-purple-600 shadow-lg shadow-blue-500/20 transition-transform duration-300 group-hover:scale-105">
-              <span className="text-sm font-bold text-white">
-                VK
-              </span>
+            <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-cyan-400/30 bg-gradient-to-br from-cyan-500/20 via-blue-500/20 to-violet-500/25 text-cyan-600 shadow-[0_0_16px_rgba(34,211,238,0.2)] transition-transform duration-300 group-hover:scale-105 dark:text-cyan-300">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                strokeWidth="1.75"
+                stroke="currentColor"
+                className="h-4 w-4"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M8.25 3v1.5M4.5 8.25H3m18 0h-1.5M4.5 12H3m18 0h-1.5m-15 3.75H3m18 0h-1.5M8.25 19.5V21M12 3v1.5m0 15V21m3.75-18v1.5m0 15V21m-9-1.5h10.5a2.25 2.25 0 0 0 2.25-2.25V6.75a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6.75v10.5a2.25 2.25 0 0 0 2.25 2.25Zm.75-12h9v9h-9v-9Z"
+                />
+              </svg>
+            </span>
 
-              {/* Shine */}
-              <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
-            </div>
-
-            {/* Logo Text */}
-            <div className="hidden sm:block">
-              <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
-                Portfolio
-              </span>
-
-              <span className="ml-1 text-blue-500">.</span>
-            </div>
+            <span className="gradient-text text-sm font-bold tracking-wider sm:text-[15px]">
+              VK
+            </span>
           </a>
 
-          {/* ========================================
-              DESKTOP NAVIGATION
-          ======================================== */}
+          {/* Desktop links */}
           <div className="hidden items-center gap-1 lg:flex">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1);
-
               return (
                 <a
                   key={link.name}
                   href={link.href}
-                   onClick={(event) => handleNavClick(event, link.href)}
-                  className={`group relative rounded-lg px-3 py-2 text-sm font-medium transition-all duration-300 ${
+                  onClick={(event) => handleNavClick(event, link.href)}
+                  className={`relative rounded-lg px-3 py-1.5 text-[13px] font-medium transition-all duration-200 ${
                     isActive
-                      ? "text-blue-600 dark:text-blue-400"
-                      : "text-slate-600 hover:bg-slate-100/70 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800/50 dark:hover:text-white"
+                      ? "bg-slate-900/5 text-slate-950 ring-1 ring-slate-900/10 dark:bg-white/10 dark:text-white dark:ring-white/15"
+                      : "text-slate-600 hover:bg-slate-900/[0.04] hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-white"
                   }`}
                 >
                   {link.name}
-
-                  {/* Active Indicator */}
-                  <span
-                    className={`absolute bottom-0 left-1/2 h-0.5 -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 transition-all duration-300 ${
-                      isActive
-                        ? "w-5 opacity-100"
-                        : "w-0 opacity-0 group-hover:w-3 group-hover:opacity-70"
-                    }`}
-                  />
                 </a>
               );
             })}
           </div>
 
-          {/* ========================================
-              DESKTOP THEME TOGGLE
-          ======================================== */}
-          <div className="hidden lg:block">
+          {/* Desktop theme toggle */}
+          <div className="hidden items-center lg:flex">
             <ThemeToggle />
           </div>
 
-          {/* ========================================
-              MOBILE CONTROLS
-          ======================================== */}
+          {/* Mobile controls */}
           <div className="flex items-center gap-2 lg:hidden">
             <ThemeToggle />
 
             <button
               type="button"
               onClick={() => setIsMenuOpen((prev) => !prev)}
-              className="rounded-xl border border-slate-200 bg-white/70 p-2 text-slate-700 shadow-sm backdrop-blur-sm transition-all duration-300 hover:border-blue-300 hover:bg-blue-50 hover:text-blue-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300 dark:hover:border-blue-500/50 dark:hover:bg-blue-500/10 dark:hover:text-blue-400"
-              aria-label={
-                isMenuOpen
-                  ? "Close navigation menu"
-                  : "Open navigation menu"
-              }
+              className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-300/70 bg-white/80 text-slate-700 transition-colors hover:border-cyan-400/60 hover:text-cyan-600 dark:border-white/15 dark:bg-white/5 dark:text-slate-200 dark:hover:border-cyan-400/50 dark:hover:text-cyan-300"
+              aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={isMenuOpen}
             >
               {isMenuOpen ? (
@@ -250,13 +227,9 @@ useEffect(() => {
                   viewBox="0 0 24 24"
                   strokeWidth="1.8"
                   stroke="currentColor"
-                  className="h-5 w-5"
+                  className="h-4.5 w-4.5"
                 >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M6 18 18 6M6 6l12 12"
-                  />
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18 18 6M6 6l12 12" />
                 </svg>
               ) : (
                 <svg
@@ -265,7 +238,7 @@ useEffect(() => {
                   viewBox="0 0 24 24"
                   strokeWidth="1.8"
                   stroke="currentColor"
-                  className="h-5 w-5"
+                  className="h-4.5 w-4.5"
                 >
                   <path
                     strokeLinecap="round"
@@ -278,42 +251,36 @@ useEffect(() => {
           </div>
         </nav>
 
-        {/* ========================================
-            MOBILE NAVIGATION
-        ======================================== */}
+        {/* Mobile dropdown */}
         <div
           className={`overflow-hidden transition-all duration-300 lg:hidden ${
-            isMenuOpen
-              ? "max-h-[600px] pb-4 opacity-100"
-              : "max-h-0 opacity-0"
+            isMenuOpen ? "mt-2 max-h-[500px] opacity-100" : "max-h-0 opacity-0"
           }`}
         >
-          <div className="rounded-2xl border border-slate-200 bg-white/80 p-2 shadow-lg backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/80">
+          <div className="nav-pill rounded-2xl p-2">
             {navLinks.map((link) => {
               const isActive = activeSection === link.href.slice(1);
-
               return (
                 <a
                   key={link.name}
                   href={link.href}
                   onClick={(event) => handleNavClick(event, link.href)}
-                  className={`flex items-center justify-between rounded-xl px-4 py-3 text-sm font-medium transition-all duration-200 ${
+                  className={`flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors duration-200 ${
                     isActive
-                      ? "bg-blue-50 text-blue-600 dark:bg-blue-500/10 dark:text-blue-400"
-                      : "text-slate-700 hover:bg-slate-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
+                      ? "bg-cyan-500/10 text-cyan-700 dark:bg-white/10 dark:text-cyan-300"
+                      : "text-slate-700 hover:bg-slate-900/5 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white"
                   }`}
                 >
                   <span>{link.name}</span>
-
                   {isActive && (
-                    <span className="h-1.5 w-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.8)]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-cyan-400 shadow-[0_0_10px_rgba(34,211,238,0.9)]" />
                   )}
                 </a>
               );
             })}
           </div>
         </div>
-      </Container>
+      </div>
     </header>
   );
 };
